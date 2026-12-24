@@ -6,12 +6,10 @@ import sys
 from PIL import Image
 
 def create_output_folders(output_folder_path):
-    # Create output folders if they don't exist.
     if not os.path.exists(output_folder_path):
         os.makedirs(output_folder_path)
 
 def get_valid_input(prompt, input_type=int):
-    # Prompt user for valid input.
     while True:
         try:
             user_input = input_type(input(prompt))
@@ -21,18 +19,15 @@ def get_valid_input(prompt, input_type=int):
     return user_input
 
 def find_largest_divisor(n, min_divisor=10):
-    # Find the largest divisor of n that is at least min_divisor.
     for divisor in range(min_divisor, 0, -1):
         if n % divisor == 0:
             return divisor
-    return min_divisor  # Default to min_divisor if no larger divisor is found
+    return min_divisor
 
 def load_colour_codes(json_path):
     try:
-        # Load colour codes from JSON file.
         with open(json_path, 'r') as file:
             colour_codes = json.load(file)
-            # Validate the format of JSON content
             if not all(isinstance(v, list) and len(v) == 3 and all(isinstance(c, int) and 0 <= c <= 255 for c in v) for v in colour_codes.values()):
                 raise ValueError("Invalid format in JSON file.")
             return colour_codes
@@ -47,7 +42,6 @@ def load_colour_codes(json_path):
         sys.exit(1)
 
 def generate_image(input_string, width, height, colour_codes):
-    # Compute the largest suitable pixel size.
     pixel_size = find_largest_divisor(width, 10)
     squares_per_row = width // pixel_size
     num_rows = height // pixel_size
